@@ -1,0 +1,68 @@
+domain,category,vendor,note
+samsungacr.com,tv-viewing-data,Samsung,Samsung TV automatic content recognition (what is on the screen)
+samsungads.com,advertising,Samsung,Samsung TV advertising
+samsungcloudsolution.com,vendor-telemetry,Samsung,Samsung device cloud and usage reporting
+samsungosp.com,device-cloud,Samsung,Samsung account and app services
+smartthings.com,device-cloud,Samsung,SmartThings smart-home cloud
+lgsmartad.com,advertising,LG,LG smart TV advertising
+lgappstv.com,vendor-telemetry,LG,LG TV app store and usage reporting
+lgtvsdp.com,vendor-telemetry,LG,LG TV service platform
+lgthinq.com,device-cloud,LG,LG ThinQ appliance cloud
+inscape.tv,tv-viewing-data,Vizio (Inscape),Viewing-data service used by Vizio TVs
+samba.tv,tv-viewing-data,Samba TV,Viewing-data service used by several TV brands
+alphonso.tv,tv-viewing-data,Alphonso,Viewing-data service used in some TVs and TV apps
+logs.roku.com,vendor-telemetry,Roku,Roku usage reporting
+roku.com,device-cloud,Roku,Roku account and streaming services
+device-metrics-us.amazon.com,vendor-telemetry,Amazon,Fire TV and Echo usage reporting
+amazon-adsystem.com,advertising,Amazon,Amazon advertising
+tracking.miui.com,vendor-telemetry,Xiaomi,Xiaomi device usage reporting
+mistat.xiaomi.com,vendor-telemetry,Xiaomi,Xiaomi device usage reporting
+ad.xiaomi.com,advertising,Xiaomi,Xiaomi advertising
+io.mi.com,device-cloud,Xiaomi,Xiaomi smart-home cloud
+hicloud.com,device-cloud,Huawei,Huawei cloud services
+dbankcloud.com,device-cloud,Huawei,Huawei cloud services
+doubleclick.net,advertising,Google,Google advertising
+googlesyndication.com,advertising,Google,Google advertising
+googleadservices.com,advertising,Google,Google advertising
+google-analytics.com,analytics,Google,Website and app analytics
+app-measurement.com,analytics,Google,Firebase app analytics
+crashlytics.com,analytics,Google,App crash reporting
+adnxs.com,advertising,Xandr,Advertising exchange
+criteo.com,advertising,Criteo,Advertising tracking
+taboola.com,advertising,Taboola,Content advertising
+outbrain.com,advertising,Outbrain,Content advertising
+pubmatic.com,advertising,PubMatic,Advertising exchange
+rubiconproject.com,advertising,Magnite,Advertising exchange
+openx.net,advertising,OpenX,Advertising exchange
+smartadserver.com,advertising,Equativ,Advertising exchange
+moatads.com,advertising,Oracle,Advertising measurement
+adcolony.com,advertising,AdColony,Mobile app advertising
+applovin.com,advertising,AppLovin,Mobile app advertising
+inmobi.com,advertising,InMobi,Mobile app advertising
+unityads.unity3d.com,advertising,Unity,Mobile game advertising
+facebook.net,analytics,Meta,Meta tracking scripts used by apps and websites
+scorecardresearch.com,analytics,Comscore,Audience measurement
+adjust.com,analytics,Adjust,App install tracking
+appsflyer.com,analytics,AppsFlyer,App install tracking
+branch.io,analytics,Branch,App link and install tracking
+mixpanel.com,analytics,Mixpanel,App usage analytics
+segment.io,analytics,Segment,App usage analytics
+amplitude.com,analytics,Amplitude,App usage analytics
+flurry.com,analytics,Flurry,App usage analytics
+bugsnag.com,analytics,Bugsnag,App crash reporting
+sentry.io,analytics,Sentry,App crash reporting
+hotjar.com,analytics,Hotjar,Website behaviour tracking
+tuyaeu.com,device-cloud,Tuya,Cloud used by many generic smart plugs bulbs and cameras
+tuyaus.com,device-cloud,Tuya,Cloud used by many generic smart plugs bulbs and cameras
+tuyacn.com,device-cloud,Tuya,Cloud used by many generic smart plugs bulbs and cameras
+tuyain.com,device-cloud,Tuya,Cloud used by many generic smart plugs bulbs and cameras
+ezvizlife.com,device-cloud,EZVIZ,Camera cloud (remote viewing)
+hik-connect.com,device-cloud,Hikvision,Camera cloud (remote viewing)
+easy4ip.com,device-cloud,Dahua,Camera cloud (remote viewing)
+reolink.com,device-cloud,Reolink,Camera cloud (remote viewing)
+ring.com,device-cloud,Ring,Camera cloud (remote viewing)
+arlo.com,device-cloud,Arlo,Camera cloud (remote viewing)
+eufylife.com,device-cloud,Eufy,Camera cloud (remote viewing)
+wyzecam.com,device-cloud,Wyze,Camera cloud (remote viewing)
+tplinkcloud.com,device-cloud,TP-Link,Router and smart-device cloud
+meross.com,device-cloud,Meross,Smart plug cloud

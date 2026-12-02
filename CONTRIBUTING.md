@@ -49,6 +49,12 @@ Kebera must stay safe and trustworthy:
   endpoints.
 - **No identifiers in output.** Strip IMEI/IMSI/ICCID, serial numbers, MAC
   addresses, phone numbers and full public IPs before anything is written to a report.
+- **The device privacy check stays offline.** `kebera-privacy.ps1` reads one file the
+  user chooses. No network calls, no traffic capture, sniffing or redirecting, no
+  changing settings, and the report lists only services on the list, never the user's
+  normal browsing.
+- **Additions to `data/known-domains.csv` need a source** (a vendor page, a published
+  study or a reputable article), a category and the company. No personal data.
 - **Neutral wording.** Describe measurements, not blame.
 - **Windows PowerShell 5.1 compatible**, ASCII-only `.ps1` files (PowerShell 5.1
   misreads non-ASCII characters in files without a BOM). No external modules.

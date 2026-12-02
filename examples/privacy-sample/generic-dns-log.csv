@@ -1,0 +1,25 @@
+timestamp,domain,query_type,protocol,client_ip,status,device_name
+2026-12-01T02:14:07+03:00,log-config.samsungacr.com,A,DoH,192.168.1.20,default,Living room TV
+2026-12-01T02:40:07+03:00,log-config.samsungacr.com,A,DoH,192.168.1.20,default,Living room TV
+2026-12-01T03:05:07+03:00,log-config.samsungacr.com,A,DoH,192.168.1.20,default,Living room TV
+2026-12-01T03:31:07+03:00,eu-acr0.samsungacr.com,A,DoH,192.168.1.20,default,Living room TV
+2026-12-01T02:20:07+03:00,config.samsungads.com,A,DoH,192.168.1.20,default,Living room TV
+2026-12-01T04:02:07+03:00,config.samsungads.com,A,DoH,192.168.1.20,default,Living room TV
+2026-12-01T04:40:07+03:00,api.samsungcloudsolution.com,A,DoH,192.168.1.20,default,Living room TV
+2026-12-01T20:10:07+03:00,www.youtube.com,A,DoH,192.168.1.20,default,Living room TV
+2026-12-01T20:11:07+03:00,i.ytimg.com,A,DoH,192.168.1.20,default,Living room TV
+2026-12-01T01:05:07+03:00,m1.tuyaeu.com,A,DoH,192.168.1.30,default,Garden camera
+2026-12-01T09:05:07+03:00,m1.tuyaeu.com,A,DoH,192.168.1.30,default,Garden camera
+2026-12-01T15:45:07+03:00,a1.tuyaeu.com,A,DoH,192.168.1.30,default,Garden camera
+2026-12-01T03:03:07+03:00,time.windows.com,A,DoH,192.168.1.30,default,Garden camera
+2026-12-01T18:02:07+03:00,googleads.g.doubleclick.net,A,DoH,192.168.1.40,default,Phone
+2026-12-01T18:03:07+03:00,app-measurement.com,A,DoH,192.168.1.40,default,Phone
+2026-12-01T18:03:07+03:00,graph.facebook.com,A,DoH,192.168.1.40,default,Phone
+2026-12-01T19:22:07+03:00,web.whatsapp.com,A,DoH,192.168.1.40,default,Phone
+2026-12-01T19:30:07+03:00,www.google.com,A,DoH,192.168.1.40,default,Phone
+2026-12-01T21:01:07+03:00,settings.crashlytics.com,A,DoH,192.168.1.40,default,Phone
+2026-12-01T09:01:07+03:00,github.com,A,DoH,192.168.1.10,default,Laptop
+2026-12-01T09:02:07+03:00,www.bbc.com,A,DoH,192.168.1.10,default,Laptop
+2026-12-01T10:09:07+03:00,outlook.office365.com,A,DoH,192.168.1.10,default,Laptop
+2026-12-01T11:40:07+03:00,api.github.com,A,DoH,192.168.1.10,default,Laptop
+2026-12-01T14:12:07+03:00,www.wikipedia.org,A,DoH,192.168.1.10,default,Laptop

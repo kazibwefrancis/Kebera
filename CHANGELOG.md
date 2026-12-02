@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- **Device privacy check (optional).** Shows which advertising, analytics, TV
+  viewing-data and device-maker services each device on your own network contacts.
+  `scripts/windows/kebera-privacy.ps1` (also `kebera.bat` option 4) reads one DNS log
+  file you provide (AdGuard Home, Pi-hole/dnsmasq or a CSV such as a NextDNS download),
+  makes no network connections, and writes a report that lists only services on
+  `data/known-domains.csv`, never normal browsing. New guide
+  `docs/devices-phoning-home.md`, made-up sample logs in `examples/privacy-sample/`,
+  a section in the free chat guide, and website and README sections.
+- Policy: the Acceptable Use Policy, Disclaimer, Privacy notice, agent rules and
+  contributing rules now cover the privacy check. Monitoring people without their
+  knowledge, and any traffic capture or interception, stay out of Kebera.
+
 - Detailed Windows steps in the README and on the website: download, extract,
   the folder inside a folder, where `kebera.bat` sits, Windows security prompts,
   and where reports are saved.

@@ -48,6 +48,21 @@ setups. It is not a certified measurement, legal evidence of a contract breach o
 professional advice. Use it as a well-informed starting point for a conversation
 with your provider.
 
+## The device privacy check is not a security audit
+
+The optional device privacy check compares the names in a DNS log with a short,
+community-maintained list of advertising, analytics, TV viewing-data and
+device-maker services. It shows that a device **contacted** a service, not what it
+sent, why, or whether you agreed to it in the device's terms. It cannot see
+devices that use their own DNS, it does not detect malware, and a service that is
+not on the list may still collect data. A clean result is not proof that nothing is
+sent, and a listed service is not proof of wrongdoing. It is not antivirus, a
+penetration test or legal evidence.
+
+Use it only on networks you own or run, and tell the people who live there. DNS
+logs show what people look at. Monitoring people without their knowledge is not
+allowed (see [ACCEPTABLE_USE.md](ACCEPTABLE_USE.md)).
+
 ## Data usage
 
 The optional speed test downloads and uploads about 30 MB (about 12 MB in quick

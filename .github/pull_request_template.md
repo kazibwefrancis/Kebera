@@ -10,6 +10,8 @@
 
 - [ ] Kebera stays **read-only**: no logins, password handling, settings changes, exploits or traffic capture added
 - [ ] No new way to point Kebera at targets other than the user's own equipment and the approved test services
+- [ ] The device privacy check stays **offline and file-only**: no network calls, no traffic capture, and the report shows only listed services, never normal browsing
+- [ ] New entries in `data/known-domains.csv` have a source, a category and a company
 - [ ] No identifiers in code, docs, screenshots or test data (SIM/phone numbers, IMEI/IMSI, serial numbers, MAC addresses, passwords, full public IPs)
 - [ ] User-facing text is plain language and neutral (measurements, not blame)
 - [ ] PowerShell files stay ASCII-only and work on Windows PowerShell 5.1

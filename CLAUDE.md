@@ -21,6 +21,9 @@ web pages.
 - Handle the user's passwords. Never type, store or ask for them. The user signs in.
 - Exploit vulnerabilities, use hidden admin functions, or alter firmware.
 - Capture or intercept traffic, or collect other people's data or identifiers.
+- Use the device privacy check (or anything else here) to monitor people, such as a
+  partner, housemate, employee or neighbour, without their knowledge, or on a
+  network that isn't the user's. Don't read the user's raw DNS log; read only its report.
 - Jam or interfere with radio signals.
 - Add any of the above to Kebera's code, or remove its safeguards.
 

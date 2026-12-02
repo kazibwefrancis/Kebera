@@ -15,12 +15,15 @@ echo.
 echo  1. Standard check - about 5 minutes, uses about 35 MB for the speed test
 echo  2. Quick check    - about 2 minutes, uses about 12 MB
 echo  3. Long log       - records your connection for 3 hours
+echo  4. Device privacy check - which companies do your devices contact?
+echo                      (needs a DNS log file; no internet needed to run it)
 echo.
 echo  Not sure? Choose 1. On limited mobile data, choose 2.
 echo.
 set "choice="
-set /p choice="Type 1, 2 or 3 and press Enter: "
+set /p choice="Type 1, 2, 3 or 4 and press Enter: "
 echo.
+if "%choice%"=="4" goto privacy
 if "%choice%"=="2" (
   powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\windows\kebera.ps1" -Quick
 ) else if "%choice%"=="3" (
@@ -28,6 +31,32 @@ if "%choice%"=="2" (
 ) else (
   powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\windows\kebera.ps1"
 )
+goto done
+
+:privacy
+echo  Device privacy check
+echo  --------------------
+echo  Use this only on a network you own or run, and tell the people who live there.
+echo  Kebera reads ONE log file that you give it. It does not watch your network.
+echo  How to get a DNS log: docs\devices-phoning-home.md
+echo.
+echo  Drag your DNS log file into this window and press Enter.
+echo  (To try it first, drag in examples\privacy-sample\adguard-querylog.json)
+echo.
+set "logfile="
+set /p logfile="Log file: "
+if not defined logfile goto nofile
+set "logfile=%logfile:"=%"
+if not defined logfile goto nofile
+echo.
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\windows\kebera-privacy.ps1" -LogFile "%logfile%"
+goto done
+
+:nofile
+echo.
+echo  No file given. Nothing was run.
+
+:done
 echo.
 echo  -------------------------------
 echo  Finished. Your reports are saved in this folder:

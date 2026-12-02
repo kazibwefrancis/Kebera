@@ -394,6 +394,14 @@ footer a{display:block;text-decoration:none;margin:8px 0;transition:color .2s}fo
 .opts{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
 .opts span{font-size:13px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--hair-dark);color:var(--on-dark-2)}
 .opts code{font:12.5px var(--mono);color:var(--gold)}
+/* Device privacy check */
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,56px);align-items:start;margin-top:48px}
+@media (max-width:860px){.pc{grid-template-columns:minmax(0,1fr)}}
+.pc .term pre{font-size:12.5px}
+.pc-note{margin:10px 0 0;font-size:13px;color:var(--on-dark-2)}
+.pc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+@media (max-width:860px){.pc3{grid-template-columns:minmax(0,1fr)}}
+.pcta{margin-top:28px;display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center}
 .legal{margin-top:48px;padding-top:24px;border-top:1px solid var(--hair-dark);font-size:12px;line-height:1.6}
 </style>
 </head>
@@ -547,6 +555,7 @@ footer a{display:block;text-decoration:none;margin:8px 0;transition:color .2s}fo
           <li><b>1</b> Standard check: about 5 minutes, about 35 MB. <b>Not sure? Choose this.</b></li>
           <li><b>2</b> Quick check: about 2 minutes, about 12 MB. Good on limited data.</li>
           <li><b>3</b> Long log: 3 hours, for problems that come and go.</li>
+          <li><b>4</b> Device privacy check: which companies your devices contact. <a class="textlink" href="#privacy-check">How it works</a></li>
         </ul>
         <p>Keep the window open and the laptop on, connected to your home internet (not a phone hotspot), until it finishes.</p>
       </div></li>
@@ -771,10 +780,65 @@ the connection beyond them dropped or lagged.</span></pre>
   </div>
 </section>
 
+<!-- =============================== DEVICE PRIVACY CHECK =============================== -->
+<section class="sec" id="privacy-check">
+  <div class="wrap">
+    <p class="label reveal"><b></b>LINK 09 · Device privacy check (optional)</p>
+    <h2 class="reveal">Is your TV<br>phoning home?</h2>
+    <p class="lede reveal">Smart TVs, cameras and apps often contact the company that made them, advertisers and analytics services. Kebera can show <b>which ones each of your devices contacts</b>, so you can switch off what you don't want.</p>
+    <div class="pc">
+      <div class="reveal">
+        <ol class="mini" style="margin-top:0">
+          <li><div>
+            <h4>Get a DNS log from your own network</h4>
+            <p>A DNS log is a list of which device looked up which name. Get one from a free <b>NextDNS</b> account, <b>AdGuard Home</b> or <b>Pi-hole</b> on a spare computer, or your router if it keeps one. Leave it recording for a day, including a night.</p>
+          </div></li>
+          <li><div>
+            <h4>Run Kebera on the log</h4>
+            <p>Double-click <b>kebera.bat</b>, type <b>4</b>, and drag the log file into the window.</p>
+          </div></li>
+          <li><div>
+            <h4>Read the report</h4>
+            <p>Which devices contacted which services, how often, whether it happened at night, and what to switch off, such as a TV's "viewing information" setting.</p>
+          </div></li>
+        </ol>
+      </div>
+      <div class="reveal">
+        <div class="term" role="img" aria-label="Example device privacy report with made-up data. The living room TV looked up listed services seven times between midnight and six in the morning.">
+          <div class="bar"><i></i><i></i><i></i><span>kebera — device privacy check</span></div>
+<pre><span class="t-dim">==> Result</span>
+<span class="t-b">2 of 4 devices looked up listed services.</span>
+  Living room TV  <span class="t-gold">7 of 9 lookups</span> to listed services
+  <span class="t-gold">Looked up listed services 7 times between</span>
+  <span class="t-gold">00:00 and 05:59, when it may have been</span>
+  <span class="t-gold">off or on standby.</span>
+  Phone           <span class="t-gold">3 of 6</span>
+  Laptop          <span class="t-ok">0 of 5</span>
+  Garden camera   <span class="t-ok">0 of 4</span>  <span class="t-dim">(camera cloud only)</span>
+
+<span class="t-dim">Living room TV</span>
+  samsungacr.com   TV viewing data      4
+  samsungads.com   Advertising          2</pre>
+        </div>
+        <p class="pc-note">Example with made-up data.</p>
+      </div>
+    </div>
+    <div class="pc3">
+      <div class="tcard reveal"><div class="ti">🔍</div><h3>"Contacted", not "spying"</h3><p>It shows that a device contacted a service, not what it sent. Much of it is covered by the terms you accepted when you set the device up.</p></div>
+      <div class="tcard reveal"><div class="ti">📄</div><h3>It doesn't watch your network</h3><p>Kebera reads one file you give it. It makes no network connections and never sniffs or intercepts traffic. It lists only the services it knows, never your browsing.</p></div>
+      <div class="tcard reveal"><div class="ti">🏠</div><h3>Your network, people told</h3><p>Use it on your own network and tell the people who live there. A DNS log shows what everyone looks at, so using it to monitor someone is not allowed.</p></div>
+    </div>
+    <div class="pcta reveal">
+      <a class="btn btn-gold" id="pc-guide" href="#">Read the full guide</a>
+      <a class="textlink" id="pc-sample" href="#">Try it on a made-up sample log</a>
+    </div>
+  </div>
+</section>
+
 <!-- =============================== SAFETY =============================== -->
 <section class="sec" id="safe">
   <div class="wrap">
-    <p class="label reveal"><b></b>LINK 09 · Is it safe?</p>
+    <p class="label reveal"><b></b>LINK 10 · Is it safe?</p>
     <h2 class="reveal">A diagnostic tool.<br><span class="gold">Not a hacking tool.</span></h2>
     <div class="trust">
       <div class="tcard reveal"><div class="ti">🛡️</div><h3>Your connection only</h3><p>It finds your own router and outdoor unit automatically and has no way to aim anywhere else. A built-in safety check stops it if it tries.</p></div>
@@ -789,7 +853,7 @@ the connection beyond them dropped or lagged.</span></pre>
 <!-- =============================== STATS =============================== -->
 <section class="sec" id="stats" style="padding-top:0">
   <div class="wrap">
-    <p class="label reveal"><b></b>LINK 10 · Live from GitHub</p>
+    <p class="label reveal"><b></b>LINK 11 · Live from GitHub</p>
     <h2 class="reveal">Built in the open.</h2>
     <div class="stats reveal">
       <div class="stat"><b id="s-stars">–</b><span>Stars</span></div>
@@ -806,7 +870,7 @@ the connection beyond them dropped or lagged.</span></pre>
 <!-- =============================== CASE =============================== -->
 <section class="sec light" id="case">
   <div class="wrap">
-    <p class="label reveal"><b></b>LINK 11 · A real case</p>
+    <p class="label reveal"><b></b>LINK 12 · A real case</p>
     <h2 class="reveal">"It must be the router."<br>It wasn't.</h2>
     <div class="case">
       <blockquote class="reveal">"My Xbox, my laptop, my phone: sometimes the internet just gives up."<cite>KAMPALA · NOVEMBER 2026 · AIRTEL 5G HOME</cite></blockquote>
@@ -826,7 +890,7 @@ the connection beyond them dropped or lagged.</span></pre>
 <!-- =============================== CONTACTS =============================== -->
 <section class="sec light" id="contacts" style="padding-top:0">
   <div class="wrap">
-    <p class="label reveal"><b></b>LINK 12 · Customer care</p>
+    <p class="label reveal"><b></b>LINK 13 · Customer care</p>
     <h2 class="reveal">Then tell them.</h2>
     <p class="lede reveal">Customer care contacts across East Africa. Send your report, ask for a reference number, and <a class="textlink" id="l-escalate" href="#">escalate step by step</a> if it isn't fixed.</p>
     <div class="tabs reveal" role="tablist" id="ctabs"></div>
@@ -872,7 +936,7 @@ the connection beyond them dropped or lagged.</span></pre>
 <!-- =============================== COMMUNITY + FAQ =============================== -->
 <section class="sec white" id="faq">
   <div class="wrap">
-    <p class="label reveal"><b></b>LINK 13 · Community</p>
+    <p class="label reveal"><b></b>LINK 14 · Community</p>
     <h2 class="reveal">Make the next answer better.</h2>
     <p class="lede reveal">Every router, outdoor unit and fibre modem you report makes Kebera smarter. Translations into Luganda, Swahili, Runyankole, Acholi and Lusoga are especially welcome.</p>
     <div class="comm">
@@ -890,6 +954,7 @@ the connection beyond them dropped or lagged.</span></pre>
       <details><summary>Is it legal?</summary><p>Yes, on your own connection. Kebera only does what your computer and browser already do. Using it on other people's networks is not allowed.</p></details>
       <details><summary>Does it work with Airtel, MTN, Safaricom, fibre, Starlink…?</summary><p>Yes. It tests the connection itself, so it works with any provider, and it recognises ZTE and Huawei equipment (common with mobile providers) most completely.</p></details>
       <details><summary>How much data does it use?</summary><p>About 35 MB for the standard check, 12 MB for the quick check, under 1 MB without the speed test.</p></details>
+      <details><summary>Can Kebera tell if my smart TV or camera is spying on me?</summary><p>Partly. The optional device privacy check shows which companies your devices contact, from a DNS log you provide, and what to switch off. It can't see what is sent, can't see devices that use their own DNS, and doesn't find malware. It never captures or intercepts traffic, and it is for your own network only.</p></details>
       <details><summary>Can Kebera prove my provider is at fault?</summary><p>It gives strong evidence of where the problem was during the test. It isn't a certified measurement, but it turns "my internet is bad" into specific facts that are hard to dismiss.</p></details>
     </div>
   </div>
@@ -944,6 +1009,7 @@ the connection beyond them dropped or lagged.</span></pre>
     'l-device': gh + '/issues/new?template=device-report.md', 'l-bug': gh + '/issues/new?template=bug-report.md',
     'l-contributing': blob + 'CONTRIBUTING.md', 'f-contrib': blob + 'CONTRIBUTING.md', 'l-contrib2': blob + 'CONTRIBUTING.md',
     'l-offer': gh + '/issues/new?template=offer-help.yml',
+    'pc-guide': blob + 'docs/devices-phoning-home.md', 'pc-sample': gh + '/tree/' + BRANCH + '/examples/privacy-sample',
     'f-readme': gh + '#readme', 'f-interpret': blob + 'docs/interpreting-results.md', 'f-jam': blob + 'docs/interference-and-jamming.md',
     'f-privacy': blob + 'PRIVACY.md', 'f-disclaimer': blob + 'DISCLAIMER.md', 'f-license': blob + 'LICENSE'
   };

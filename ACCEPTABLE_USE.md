@@ -18,6 +18,9 @@ must never be used or modified to become one.
 - Letting an AI agent read those pages **after you have signed in yourself**.
 - Changing a setting on your own equipment when you understand it and choose to,
   for example the Wi-Fi channel or splitting 2.4 GHz and 5 GHz names.
+- Running the **device privacy check** on a DNS log from a network you own or run
+  (for example to see which companies your TV or camera contacts), after telling
+  the people who live there. See [docs/devices-phoning-home.md](docs/devices-phoning-home.md).
 - Sharing your own reports with your provider, the regulator or the community.
 - Using, studying, modifying and redistributing the code under the
   [MIT licence](LICENSE), in line with this policy.
@@ -34,6 +37,15 @@ must never be used or modified to become one.
   other people's Wi-Fi without permission.
 - Collecting other people's information, such as neighbours' network details,
   device identifiers or locations.
+- Using the device privacy check, or any other part of Kebera, to **monitor people**:
+  a partner, housemate, employee, tenant, guest, child's private messages or a
+  neighbour, without their knowledge. DNS logs reveal what people look at. Use the
+  check on devices and networks you own or run, and tell the people who live there.
+- Using a DNS log from a network that isn't yours or that you aren't allowed to
+  analyse.
+- Sniffing, capturing or redirecting other devices' traffic (including with
+  ARP spoofing, port mirroring or a "man in the middle" set-up) and presenting it as
+  part of Kebera, or adding code to Kebera that does so.
 - Jamming, interfering with or transmitting on radio frequencies, or helping
   anyone do so.
 - Modifying Kebera to do any of the above and presenting it as Kebera.
@@ -46,7 +58,10 @@ must never be used or modified to become one.
   scripts find your own equipment automatically (your default gateway and the next
   private hop) and **have no option to aim them at anything else**. A built-in
   safety check stops the script if any target isn't your own local equipment or
-  one of the fixed public test services.
+  one of the fixed public test services. The **device privacy check** reads one
+  file that you choose, makes **no network connections** and contains no
+  traffic-capture code, so it cannot watch a network. It shows only services on its
+  list, never your normal browsing.
 - **Transparently, not hidden:** the safeguards are written in plain view, on
   purpose. Hidden or scrambled code would make Kebera look like malware, get it
   flagged by antivirus software, and break the trust that open source depends on.

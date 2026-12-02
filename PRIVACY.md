@@ -30,6 +30,22 @@ IMEI/IMSI, passwords and your full public IP.
 `report.json` keeps a little more raw detail for AI agents (for example the
 status fields your equipment returned without a login). Check it before sharing it.
 
+## The device privacy check
+
+The optional device privacy check (`kebera-privacy.ps1`, `kebera.bat` option 4)
+**contacts nothing**. It reads one DNS log file that you choose, on your computer,
+and writes a report to `reports/privacy_<date_time>/`.
+
+- The report lists **only** services on Kebera's list (`data/known-domains.csv`),
+  with counts per device. It does not list your other lookups or browsing.
+- Device names and local addresses (for example "Living room TV, 192.168.1.20")
+  appear in the report. Names can identify people, so check it before sharing.
+- The **log itself** shows what everyone on the network looks at. Keep it private,
+  don't paste it into an AI chat, and delete it when you're done. If you use an AI
+  agent, ask it to read the report only, not the log.
+- If you get a log from a DNS service such as NextDNS, that service sees your
+  lookups under its own privacy terms. That is your choice, outside Kebera.
+
 ## When you use an AI agent
 
 Your agent (Claude, ChatGPT/Codex, Gemini, Grok, …) sees what Kebera prints and

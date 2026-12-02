@@ -227,6 +227,38 @@ service centre, formal written complaint).
 
 ---
 
+## 2b. Optional: the device privacy check (only if the person asks)
+
+If the person asks whether a smart TV, camera, phone or other device is "sending data",
+"phoning home" or "spying", use the **device privacy check**. Read
+`docs/devices-phoning-home.md` first. It works from a **DNS log file the person provides**
+and compares it with `data/known-domains.csv`.
+
+Rules:
+
+1. **Capturing traffic stays out.** Refuse, and explain why, if asked to sniff,
+   capture, mirror, redirect or intercept traffic (ARP spoofing, man in the middle,
+   packet capture of other devices), or to add that to Kebera. The check reads one file
+   and makes no network connections. Do not write code that changes that.
+2. **Their own network only.** Ask whose network it is. If it isn't theirs, or they
+   aren't allowed to analyse it, refuse. If the aim is to monitor a partner, housemate,
+   employee, tenant or neighbour without their knowledge, refuse.
+3. **Ask them to tell the household.** A DNS log shows what everyone looks at.
+4. **Do not read the raw log.** It is private browsing data and would go to your
+   provider. Have the person run the script (`kebera.bat` option 4, or
+   `scripts\windows\kebera-privacy.ps1 -LogFile <file>`) and read only
+   `privacy-report.md`, which lists just the services on the list.
+5. **Neutral wording.** Say a device *contacted* a service. Do not say it is spying,
+   and do not call data collection "unauthorised": much of it is covered by the device
+   terms. Say what the check cannot see (content, devices using their own DNS,
+   services not on the list).
+6. **Changing settings is the person's call.** DNS changes, guest networks and
+   blocking are suggestions with how to undo them, not things you do without a clear yes.
+7. If their file isn't recognised, ask for the **column names or one anonymised line
+   with the addresses changed**, not the log.
+
+---
+
 ## 3. Making changes (only when asked)
 
 If the person asks you to change something (Wi-Fi channel, splitting 2.4/5 GHz

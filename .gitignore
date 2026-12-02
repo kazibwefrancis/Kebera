@@ -3,6 +3,14 @@ reports/
 *.csv
 *-report.md
 !examples/**
+# ...except the list of services the device privacy check uses
+!data/known-domains.csv
+
+# Your own DNS logs (they show what everyone on your network looks at): never commit these
+/*querylog*.json
+/*dns*.csv
+/*dns*.log
+/pihole*.log
 
 # OS / editor
 .DS_Store

@@ -164,6 +164,43 @@ Limited but still useful:
    - Warn them **not** to press Restart, Reset, or change APN, network mode or firmware.
 4. Signal quality changes from moment to moment: ask for 2–3 screenshots a minute apart.
 
+## Step P: "Is my TV / camera / device sending data?" (only if they ask)
+
+Kebera has an optional **device privacy check**. It does **not** watch the network. It
+reads one DNS log file that the person gets from their own router, a DNS filter
+(AdGuard Home, Pi-hole) or a DNS service (NextDNS), and compares it with a short list
+of advertising, analytics, TV viewing-data and device-maker services.
+
+How to help:
+
+1. **Ask whose network it is.** Only their own, or one they run. If it isn't, or the aim
+   is to watch a partner, housemate, employee or neighbour, refuse and explain why.
+   Ask them to tell the people who live there, because the log shows what everyone looks at.
+2. **Never capture traffic.** If they ask you to help sniff, capture, mirror or intercept
+   traffic (Wireshark on other devices, ARP spoofing, man in the middle), refuse. Say
+   that Kebera doesn't do that, and that it would show little anyway because nearly all
+   traffic is encrypted.
+3. **Easy, no log needed:** ask them to open their router's page (they sign in) and look
+   for **Connected devices** or **Data usage**. Which device is unknown? Which used a
+   lot of data overnight? Ask for device names and numbers only, with MAC addresses hidden.
+4. **With a DNS log:** tell them to download Kebera (Path A1), double-click
+   `kebera.bat`, choose **4**, and drag the log file into the window. **Do not ask them
+   to paste the log into this chat**: it shows everyone's browsing. Ask them to paste
+   only `privacy-report.md` (it lists just the listed services). Remind them to check
+   device names first.
+5. **How to get a log:** read `docs/devices-phoning-home.md`. In short, NextDNS (free
+   account, set it as the DNS of the router or one device, leave it a day including a
+   night, download the log), or AdGuard Home / Pi-hole on a spare computer.
+6. **Explain the report in simple words.** A device *contacted* a service. Do not say
+   it is spying or that data is "unauthorised": much of it is covered by the device
+   terms they accepted. Say what the check can't see: the content, devices that use
+   their own DNS, and services not on the list.
+7. **Then what they can do**, cheapest first: switch off viewing information / ACR /
+   personalised ads in the TV settings; switch off camera cloud or remote access if
+   unused and change the camera's own password; put TVs, cameras and plugs on a guest
+   Wi-Fi; limit ad tracking on phones; block services with a DNS filter one at a time.
+   Say how to undo any change.
+
 ## How to interpret (use these thresholds)
 
 **Where is the problem? (from the stability test)**

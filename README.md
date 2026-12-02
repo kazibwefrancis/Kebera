@@ -45,6 +45,7 @@
 7. [Understanding your report](#7-understanding-your-report)
 8. [Looking inside your router and outdoor unit (safely)](#8-looking-inside-your-router-and-outdoor-unit-safely)
 9. [What to do next](#9-what-to-do-next)
+   - [Optional: is a device sending data? (the device privacy check)](#optional-is-a-device-sending-data)
 10. [Privacy and safety](#10-privacy-and-safety)
 11. [Troubleshooting](#11-troubleshooting)
 12. [Frequently asked questions](#12-frequently-asked-questions)
@@ -114,6 +115,7 @@ test uses about 30 MB of data.
 | Xbox or PlayStation shows "Strict NAT" | Whether your provider shares one public address between customers (CGNAT) |
 | You suspect jamming or interference | Wi-Fi crowding, and the signal checks that separate a busy tower from real interference |
 | The internet drops at the same time every day | The outdoor unit's logs (with your help): daily resets, power cuts, restarts |
+| You wonder if a smart TV, camera or app is sending data | Which companies each device contacts, from a DNS log you provide (optional [device privacy check](#optional-is-a-device-sending-data)) |
 
 ---
 
@@ -335,6 +337,7 @@ what it does.
    | **1** | Standard check (recommended) | about 5 min | about 35 MB (speed test) |
    | **2** | Quick check | about 2 min | about 12 MB |
    | **3** | Long log, to catch problems that come and go ([section 6](#6-catching-problems-that-come-and-go-the-long-log)) | 3 hours | under 5 MB |
+   | **4** | Device privacy check, to see which companies your devices contact ([how it works](#optional-is-a-device-sending-data)). Needs a DNS log file | 1 minute | none |
 
    Not sure? Choose **1**. If you're on limited mobile data, choose **2**.
 
@@ -771,6 +774,50 @@ ready wording, in [How to escalate](templates/escalation.md).
 
 ---
 
+## Optional: is a device sending data?
+
+Smart TVs, cameras, smart plugs and phone apps often "phone home": they contact the
+company that made them, advertisers or analytics services. The **device privacy check**
+shows **which companies each device on your network contacts**, so you can switch off
+what you don't want.
+
+**How it works**
+
+1. You get a **DNS log** from your own network: a list of which device looked up which
+   name, and when. It comes from a free [NextDNS](https://nextdns.io) account, from
+   AdGuard Home or Pi-hole on a spare computer, or from your router if it keeps one.
+   Leave it recording for a day, including a night.
+2. Double-click `kebera.bat`, type **4**, and drag the log file into the window.
+3. Kebera compares the names with a short list of advertising, analytics, TV
+   viewing-data and device-maker services, and writes a plain-language report: which
+   devices contacted which services, how often, and what you can switch off.
+
+```text
+Living room TV (192.168.1.20)   9 lookups,   7 to listed services
+  192.168.1.20 looked up listed services 7 times between 00:00 and 05:59,
+  when it may have been off or on standby.
+```
+
+**What it can and can't tell you**
+
+- It shows that a device *contacted* a service. It **can't** see what was sent (nearly
+  all traffic is encrypted), it can't see devices that use their own DNS, and a service
+  that isn't on its list may still collect data. Much of this is covered by the terms
+  you accepted when you set the device up, so Kebera says "contacted", not "spying".
+- **It doesn't watch your network.** Kebera reads one file you give it and makes no
+  network connections. It does not sniff, capture or intercept traffic, and it never will.
+- **Your own network only, and tell the people who live there.** A DNS log shows what
+  everyone looks at. Using this to monitor a partner, housemate, employee or neighbour
+  without their knowledge is not allowed ([ACCEPTABLE_USE.md](ACCEPTABLE_USE.md)).
+- The report lists **only the listed services**, never your normal browsing. Keep the
+  log itself private and don't paste it into an AI chat.
+
+Full guide, with how to get a log and what to switch off:
+**[docs/devices-phoning-home.md](docs/devices-phoning-home.md)**. You can try it first
+on the made-up files in [`examples/privacy-sample/`](examples/privacy-sample).
+
+---
+
 ## 10. Privacy and safety
 
 **Safe by design**
@@ -793,6 +840,8 @@ ready wording, in [How to escalate](templates/escalation.md).
 - Outside services contacted: Google and Cloudflare (pings and name lookups),
   `api.ipify.org` (public-address check) and `speed.cloudflare.com` (speed test).
   The last two can be turned off.
+- The optional device privacy check contacts **nothing**. It reads one DNS log you
+  choose, and its report lists only services on its list, never your browsing.
 
 Full details: [PRIVACY.md](PRIVACY.md) · [ACCEPTABLE_USE.md](ACCEPTABLE_USE.md) ·
 [DISCLAIMER.md](DISCLAIMER.md)
@@ -863,6 +912,12 @@ facts that are hard to dismiss.
 The problem probably comes and goes. Run the [long log](#6-catching-problems-that-come-and-go-the-long-log)
 for a few hours including an evening, or run Kebera again at a bad moment.
 
+**Can Kebera tell if my smart TV or camera is spying on me?**
+Partly. The [device privacy check](#optional-is-a-device-sending-data) shows which
+companies your devices contact, from a DNS log you provide, and what to switch off. It
+can't see what is sent, can't see devices that use their own DNS, and doesn't find
+malware. It never captures or intercepts traffic, and it's for your own network only.
+
 **Can I share my report?**
 Yes. Reports leave out private identifiers. Read it once before sharing anyway.
 
@@ -905,7 +960,8 @@ kebera/
 │   ├── windows/
 │   │   ├── kebera.ps1              ← Main check-up
 │   │   ├── kebera-log.ps1          ← Long log
-│   │   └── kebera-analyze-log.ps1  ← Analyses a long log
+│   │   ├── kebera-analyze-log.ps1  ← Analyses a long log
+│   │   └── kebera-privacy.ps1      ← Device privacy check (reads one DNS log)
 │   └── unix/
 │       └── kebera.sh               ← Mac and Linux check-up (beta)
 ├── docs/
@@ -914,13 +970,16 @@ kebera/
 │   ├── connection-types.md         ← Which setup do you have?
 │   ├── interference-and-jamming.md
 │   ├── providers.md                ← Working with your provider
+│   ├── devices-phoning-home.md     ← Is a device sending data? (privacy check)
 │   └── devices/                    ← ZTE, Huawei, fibre, other equipment
+├── data/
+│   └── known-domains.csv           ← The list of services the privacy check knows
 ├── templates/                  ← Detailed report, WhatsApp, email and escalation guide
 ├── deploy/ · railway.json      ← Hosting the website on Railway
 ├── site/                       ← The project website
 │   ├── index.html
 │   └── providers.json          ← East African customer care contacts
-├── examples/                   ← Real, anonymised case studies
+├── examples/                   ← Anonymised case studies, and made-up privacy-check logs
 ├── AGENTS.md                   ← Instructions for AI coding agents
 ├── CLAUDE.md                   ← Strict rules for Claude
 ├── ACCEPTABLE_USE.md           ← Not a hacking tool: the rules, and the laws
