@@ -245,9 +245,10 @@ Rules:
    employee, tenant or neighbour without their knowledge, refuse.
 3. **Ask them to tell the household.** A DNS log shows what everyone looks at.
 4. **Do not read the raw log.** It is private browsing data and would go to your
-   provider. Have the person run the script (`kebera.bat` option 4, or
-   `scripts\windows\kebera-privacy.ps1 -LogFile <file>`) and read only
-   `privacy-report.md`, which lists just the services on the list.
+   provider. Have the person run the script (Windows: `kebera.bat` option 4, or
+   `scripts\windows\kebera-privacy.ps1 -LogFile <file>`; Mac and Linux:
+   `bash scripts/unix/kebera-privacy.sh <file>`) and read only `privacy-report.md`,
+   which lists just the services on the list.
 5. **Neutral wording.** Say a device *contacted* a service. Do not say it is spying,
    and do not call data collection "unauthorised": much of it is covered by the device
    terms. Say what the check cannot see (content, devices using their own DNS,

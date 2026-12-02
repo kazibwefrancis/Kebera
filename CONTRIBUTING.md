@@ -49,8 +49,11 @@ Kebera must stay safe and trustworthy:
   endpoints.
 - **No identifiers in output.** Strip IMEI/IMSI/ICCID, serial numbers, MAC
   addresses, phone numbers and full public IPs before anything is written to a report.
-- **The device privacy check stays offline.** `kebera-privacy.ps1` reads one file the
-  user chooses. No network calls, no traffic capture, sniffing or redirecting, no
+- **The device privacy check stays offline.** `kebera-privacy.ps1` (Windows) and
+  `kebera-privacy.sh` with `kebera-privacy.awk` (Mac and Linux) read one file the
+  user chooses. Keep the two versions giving the same results. The awk file stays
+  plain POSIX awk (no gawk-only functions, no `{n}` repeats in regular expressions)
+  so it runs on the awk that ships with macOS. No network calls, no traffic capture, sniffing or redirecting, no
   changing settings, and the report lists only services on the list, never the user's
   normal browsing.
 - **Additions to `data/known-domains.csv` need a source** (a vendor page, a published

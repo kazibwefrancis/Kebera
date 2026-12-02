@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Device privacy check on Mac and Linux (beta):** `scripts/unix/kebera-privacy.sh`
+  (analysis in `kebera-privacy.awk`, plain POSIX awk, nothing to install). Same rules
+  and the same results as the Windows version on the sample logs: one file in, no
+  network connections, only listed services in the report. Tested with GNU awk in
+  strict POSIX mode; not yet on a real Mac.
+
 - **Device privacy check (optional).** Shows which advertising, analytics, TV
   viewing-data and device-maker services each device on your own network contacts.
   `scripts/windows/kebera-privacy.ps1` (also `kebera.bat` option 4) reads one DNS log

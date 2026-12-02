@@ -581,6 +581,10 @@ Add these after `kebera.sh`, for example `bash scripts/unix/kebera.sh --quick`:
 | `--no-open` | Don't open the report folder at the end |
 | `--help` | Show the options |
 
+**Device privacy check (optional):** `bash scripts/unix/kebera-privacy.sh` shows which
+companies your devices contact, from a DNS log you provide. See
+[Is a device sending data?](#optional-is-a-device-sending-data).
+
 **Running it again later:** open Terminal and run the same line again
 (`cd ~/Downloads/Kebera-main && bash scripts/unix/kebera.sh`). On a Mac, pressing the
 **up arrow** in Terminal brings back the last command.
@@ -787,7 +791,9 @@ what you don't want.
    name, and when. It comes from a free [NextDNS](https://nextdns.io) account, from
    AdGuard Home or Pi-hole on a spare computer, or from your router if it keeps one.
    Leave it recording for a day, including a night.
-2. Double-click `kebera.bat`, type **4**, and drag the log file into the window.
+2. **Windows:** double-click `kebera.bat`, type **4**, and drag the log file into the window.
+   **Mac or Linux (beta):** in Terminal, in the Kebera folder, run
+   `bash scripts/unix/kebera-privacy.sh` and drag the log file into the Terminal window.
 3. Kebera compares the names with a short list of advertising, analytics, TV
    viewing-data and device-maker services, and writes a plain-language report: which
    devices contacted which services, how often, and what you can switch off.
@@ -963,7 +969,9 @@ kebera/
 │   │   ├── kebera-analyze-log.ps1  ← Analyses a long log
 │   │   └── kebera-privacy.ps1      ← Device privacy check (reads one DNS log)
 │   └── unix/
-│       └── kebera.sh               ← Mac and Linux check-up (beta)
+│       ├── kebera.sh               ← Mac and Linux check-up (beta)
+│       ├── kebera-privacy.sh       ← Mac and Linux device privacy check (beta)
+│       └── kebera-privacy.awk      ← ...its analysis (plain awk, nothing to install)
 ├── docs/
 │   ├── step-by-step-without-ai.md  ← Manual guide
 │   ├── interpreting-results.md     ← What every number means

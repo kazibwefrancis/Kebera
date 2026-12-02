@@ -183,8 +183,11 @@ How to help:
 3. **Easy, no log needed:** ask them to open their router's page (they sign in) and look
    for **Connected devices** or **Data usage**. Which device is unknown? Which used a
    lot of data overnight? Ask for device names and numbers only, with MAC addresses hidden.
-4. **With a DNS log:** tell them to download Kebera (Path A1), double-click
-   `kebera.bat`, choose **4**, and drag the log file into the window. **Do not ask them
+4. **With a DNS log:** tell them to download Kebera (Path A1). On **Windows**: double-click
+   `kebera.bat`, choose **4**, and drag the log file into the window. On a **Mac or
+   Linux** computer: open Terminal in the Kebera folder, run
+   `bash scripts/unix/kebera-privacy.sh`, and drag the log file into the Terminal
+   window. **Do not ask them
    to paste the log into this chat**: it shows everyone's browsing. Ask them to paste
    only `privacy-report.md` (it lists just the listed services). Remind them to check
    device names first.

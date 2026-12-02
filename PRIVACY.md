@@ -32,8 +32,8 @@ status fields your equipment returned without a login). Check it before sharing 
 
 ## The device privacy check
 
-The optional device privacy check (`kebera-privacy.ps1`, `kebera.bat` option 4)
-**contacts nothing**. It reads one DNS log file that you choose, on your computer,
+The optional device privacy check (`kebera-privacy.ps1` or `kebera.bat` option 4 on
+Windows, `kebera-privacy.sh` on Mac and Linux) **contacts nothing**. It reads one DNS log file that you choose, on your computer,
 and writes a report to `reports/privacy_<date_time>/`.
 
 - The report lists **only** services on Kebera's list (`data/known-domains.csv`),

@@ -93,9 +93,9 @@ If a device you expect is missing from the report, that is why.
 
 **Try it first with the sample files** (they're made up). On Windows, double-click
 `kebera.bat`, choose **4**, and drag `examples/privacy-sample/adguard-querylog.json` into
-the window.
+the window. On Mac or Linux, see "Mac and Linux" below.
 
-**For your own log:**
+**Windows, for your own log:**
 
 1. Double-click `kebera.bat` (see the [Windows steps](../README.md#b-windows-double-click-no-ai-needed)).
 2. Type **4** and press **Enter**.
@@ -126,8 +126,31 @@ sample files** (`examples/privacy-sample/`), not on real logs from every version
 file isn't recognised, [open an issue](https://github.com/kazibwefrancis/Kebera/issues/new?template=bug-report.md)
 and describe the layout (the column names, not your data).
 
-Mac and Linux: the check is a PowerShell script for now. Use a Windows computer, or an
-AI agent that can run PowerShell 7 (`pwsh`) on your machine. It has not been tested there.
+**Mac and Linux (beta).** Open Terminal in the Kebera folder (see
+[Mac or Linux steps](../README.md#d-mac-or-linux-beta)) and run:
+
+```bash
+bash scripts/unix/kebera-privacy.sh
+```
+
+It asks for the log file. **Drag the file from Finder (or your file manager) into the
+Terminal window** and press **Return**. Or give the file straight away:
+
+```bash
+bash scripts/unix/kebera-privacy.sh ~/Downloads/dns-log.csv
+bash scripts/unix/kebera-privacy.sh ~/Downloads/dns-log.csv --names "192.168.1.20=Living room TV,192.168.1.30=Garden camera"
+```
+
+Other options: `--out FOLDER` to save the report elsewhere, `--no-open` to not open the
+report folder, `--help`. The report is saved as `privacy-report.md` (open it with
+TextEdit on a Mac), in `reports/privacy_<date_time>/`. It needs nothing installed beyond
+what macOS and Linux already have, and it has the same rules as the Windows version:
+one file in, no network connections.
+
+The Mac/Linux version was tested with GNU awk in strict POSIX mode and on the same
+made-up sample files, giving the same results as the Windows version. It has **not**
+been tested on a real Mac, so if something doesn't work there,
+[tell us](https://github.com/kazibwefrancis/Kebera/issues/new?template=bug-report.md).
 
 ## Step 4: Read the report
 
